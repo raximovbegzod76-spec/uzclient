@@ -11,7 +11,7 @@ jobs:
         with: { gradle-version: '9.2.1' }
       - run: |
           set -o pipefail
-          unzip -o UZClient-2.6.0-build.zip -d p
+          unzip -o "$(ls UZClient-*-build.zip | sort -V | tail -n 1)" -d p
           cd p
           gradle build 2>&1 | tee ../build.log
       - uses: actions/upload-artifact@v4
